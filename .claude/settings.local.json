@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o \"dm-sans-latin.woff2\" \"https://fonts.gstatic.com/s/dmsans/v15/rP2Hp2ywxg089UriCZOIHQ.woff2\")",
+      "Bash(curl -s -o \"dm-sans-latin-italic.woff2\" \"https://fonts.gstatic.com/s/dmsans/v15/rP2Bp2ywxg089UriCZa4ET-D.woff2\")",
+      "Bash(curl -s -o \"instrument-serif-latin.woff2\" \"https://fonts.gstatic.com/s/instrumentserif/v4/jizBRFtNs2ka5fCjHE3CuHeB_ic.woff2\")",
+      "Bash(curl -s -o \"instrument-serif-latin-italic.woff2\" \"https://fonts.gstatic.com/s/instrumentserif/v4/jizHRFtNs2ka5fCjHE3CuHebvNR_CA.woff2\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\" \"https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap\")",
+      "Bash(rm -f *.woff2)",
+      "Bash(curl -s -o \"dm-sans-variable-latin-ext.woff2\" \"https://fonts.gstatic.com/s/dmsans/v17/rP2Fp2ywxg089UriCZa4ET-DJF4e8BH9.woff2\")",
+      "Bash(curl -s -o \"dm-sans-variable-latin.woff2\" \"https://fonts.gstatic.com/s/dmsans/v17/rP2Fp2ywxg089UriCZa4Hz-DJF4e8A.woff2\")",
+      "Bash(curl -s -o \"dm-sans-latin-ext.woff2\" \"https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2\")",
+      "Bash(curl -s -o \"dm-sans-latin.woff2\" \"https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2\")",
+      "Bash(node -e \":*)",
+      "Bash(grep -E \"width:.*[0-9]{1,2}px|height:.*[0-9]{1,2}px\" \"/Users/julianpiazzi/Desktop/Web Design Service/Personal LandingPage/vetrodigital landingpage/index.html\")",
+      "Bash(npx --yes sharp-cli --version)",
+      "Bash(npx --yes sharp-cli -i og-image.svg -o og-image.png --width 1200 --height 630)",
+      "Bash(npx --yes sharp-cli -i og-image.svg -o og-image.png -w 1200 -h 630)",
+      "Bash(npx --yes sharp-cli -i og-image.svg -o ./og-image.png -f png --density 144 resize 1200 630)",
+      "Bash(qlmanage -t -s 1200 -o . og-image.svg)",
+      "Bash(ls:*)",
+      "Bash(cd:*)",
+      "Bash(sips:*)",
+      "Bash(npx --yes svg2png-cli --version)",
+      "Bash(brew list:*)",
+      "Bash(pip3 list:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -c \":*)",
+      "Bash(npx sharp-cli:*)",
+      "Bash(npm install:*)",
+      "Bash(python3 -m http.server 8000)",
+      "Bash(gh auth:*)",
+      "Bash(vercel whoami:*)",
+      "Bash(git config:*)",
+      "Bash(vercel --yes)",
+      "Bash(vercel --yes --name vetrodigital)"
+    ]
+  }
+}
