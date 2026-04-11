@@ -639,6 +639,7 @@ ul, ol { list-style: none; }
   position: absolute;
   inset: 0;
   z-index: 1;
+  will-change: transform;
 }
 
 /* Stats constellation canvas */
@@ -4524,20 +4525,28 @@ document.addEventListener('DOMContentLoaded', () => {
       createMobileParticles();
       window.addEventListener('resize', () => { resize(); createMobileParticles(); });
 
+      // Pause animation during scroll to avoid jank
+      let scrolling = false;
+      let scrollTimer;
+      window.addEventListener('scroll', () => {
+        scrolling = true;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => { scrolling = false; requestAnimationFrame(drawMobile); }, 150);
+      }, { passive: true });
+
       const heroObserver = new IntersectionObserver(([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible) requestAnimationFrame(drawMobile);
+        if (isVisible && !scrolling) requestAnimationFrame(drawMobile);
       }, { threshold: 0.05 });
       heroObserver.observe(canvas.parentElement);
 
       function drawMobile() {
-        if (!isVisible) return;
+        if (!isVisible || scrolling) return;
         ctx.clearRect(0, 0, w, h);
 
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
-          // Wrap around edges
           if (p.x < 0) p.x = w;
           if (p.x > w) p.x = 0;
           if (p.y < 0) p.y = h;
