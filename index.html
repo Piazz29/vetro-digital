@@ -52,6 +52,8 @@
 
 <!-- Performance hints -->
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="preload" as="font" href="fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/instrument-serif-latin.woff2" type="font/woff2" crossorigin>
 
 <!-- Structured Data — Local Business (JSON-LD) -->
 <script type="application/ld+json">
@@ -228,7 +230,7 @@ if (localStorage.getItem('analytics_consent') === '1') loadGA();
   --glass-border-hover: rgba(218, 180, 110, 0.4);
 
   --text-primary: #F5F0E8;
-  --text-secondary: #8A8580;
+  --text-secondary: #A09A94;
   --text-tertiary: #504E4A;
 
   --accent: #DAB46E;
@@ -2316,7 +2318,7 @@ section {
   z-index: 9999;
   transform: translateX(100%);
   transition: transform 0.4s var(--ease-out-expo);
-  padding: 5rem 2rem 2rem;
+  padding: max(5rem, calc(3rem + env(safe-area-inset-top))) max(2rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) 2rem;
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -2394,7 +2396,7 @@ section {
   }
 
   /* ── Touch targets — minimum 44px ── */
-  .lang-btn { padding: 0.5rem 0.75rem; font-size: 0.75rem; min-height: 36px; }
+  .lang-btn { padding: 0.5rem 0.75rem; font-size: 0.75rem; min-height: 44px; }
   .nav__cta { display: none; }
   .testimonials__dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; }
   .testimonials__dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--text-tertiary); }
@@ -3061,7 +3063,7 @@ section {
 </div>
 
 <!-- Mobile Menu Overlay -->
-<div class="nav__mobile-overlay" id="mobileOverlay"></div>
+<div class="nav__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
 <div class="nav__mobile-menu" id="mobileMenu">
   <a href="#servizi" data-i18n="nav.services">Servizi</a>
   <a href="#processo" data-i18n="nav.process">Processo</a>
@@ -4179,11 +4181,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function startAutoplay() {
+    clearInterval(autoplayTimer);
     autoplayTimer = setInterval(() => {
       goToSlide((currentSlide + 1) % totalSlides);
     }, 4000);
   }
   startAutoplay();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(autoplayTimer);
+    else startAutoplay();
+  });
 
   // Touch swipe for testimonials
   let touchStartX = 0;
@@ -4524,7 +4531,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       resize();
       createMobileParticles();
-      window.addEventListener('resize', () => { resize(); createMobileParticles(); });
+      let mResizeT;
+      window.addEventListener('resize', () => { clearTimeout(mResizeT); mResizeT = setTimeout(() => { resize(); createMobileParticles(); }, 200); });
 
       // Pause animation during scroll to avoid jank
       let scrolling = false;
@@ -4589,7 +4597,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resize();
     createParticles();
-    window.addEventListener('resize', () => { resize(); createParticles(); });
+    let dResizeT;
+    window.addEventListener('resize', () => { clearTimeout(dResizeT); dResizeT = setTimeout(() => { resize(); createParticles(); }, 200); });
 
     document.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -4753,7 +4762,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resize();
     createNodes();
-    window.addEventListener('resize', () => { resize(); createNodes(); });
+    let sResizeT;
+    window.addEventListener('resize', () => { clearTimeout(sResizeT); sResizeT = setTimeout(() => { resize(); createNodes(); }, 200); });
 
     let isVisible = false;
     const statsMobile = window.innerWidth < 768;
@@ -5177,7 +5187,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!pricingMobile) {
       window.addEventListener('scroll', updateMouse, { passive: true });
     }
-    window.addEventListener('resize', function() { resize(); });
+    var pResizeT;
+    window.addEventListener('resize', function() { clearTimeout(pResizeT); pResizeT = setTimeout(resize, 200); });
 
     var pricingObs = new IntersectionObserver(function(entries) {
       var wasVisible = pricingVisible;
