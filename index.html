@@ -1615,7 +1615,7 @@ section {
    TESTIMONIALS
    ═══════════════════════════════════════════ */
 
-.testimonials { background: var(--bg-deep); position: relative; overflow: hidden; }
+.testimonials { background: var(--bg-deep); position: relative; overflow: hidden; border-bottom: 1px solid var(--glass-border); }
 
 .testimonials__carousel {
   position: relative;
@@ -2515,9 +2515,9 @@ section {
   }
   .hero__aurora {
     background:
-      radial-gradient(ellipse 90% 70% at 20% 15%, rgba(218, 180, 110, 0.30) 0%, transparent 65%),
-      radial-gradient(ellipse 80% 60% at 80% 80%, rgba(218, 180, 110, 0.18) 0%, transparent 65%),
-      radial-gradient(ellipse 70% 70% at 50% 45%, rgba(218, 180, 110, 0.12) 0%, transparent 55%);
+      linear-gradient(to bottom, #000 0%, transparent 18%),
+      radial-gradient(ellipse 80% 50% at 75% 75%, rgba(218, 180, 110, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 40% 60%, rgba(218, 180, 110, 0.08) 0%, transparent 55%);
   }
   .hero__particles { opacity: 0.5; }
   .bg-orbs__orb { opacity: 0.06; }
@@ -4512,64 +4512,29 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // ── MOBILE: lightweight 2D floating dots (no 3D math, no connections) ──
+    // ── MOBILE: pure CSS dots (GPU compositor, zero scroll jank) ──
     if (isMobile) {
-      const M_COUNT = 30;
-      function createMobileParticles() {
-        particles = [];
-        for (let i = 0; i < M_COUNT; i++) {
-          particles.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.3,
-            vy: (Math.random() - 0.5) * 0.3,
-            size: Math.random() * 1.8 + 0.6,
-            alpha: Math.random() * 0.35 + 0.15
-          });
-        }
+      canvas.style.display = 'none';
+      const container = canvas.parentElement;
+      const dotCount = 25;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement('div');
+        const size = Math.random() * 3 + 1;
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const dur = Math.random() * 20 + 15;
+        const delay = Math.random() * -20;
+        const dx = (Math.random() - 0.5) * 30;
+        const dy = (Math.random() - 0.5) * 30;
+        dot.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:rgba(218,180,110,${Math.random()*0.35+0.12});left:${x}%;top:${y}%;will-change:transform;animation:heroDot${i} ${dur}s linear ${delay}s infinite;pointer-events:none;`;
+        const keyframes = `@keyframes heroDot${i}{0%{transform:translate(0,0)}25%{transform:translate(${dx}vw,${dy}vh)}50%{transform:translate(${-dx*0.7}vw,${dy*0.5}vh)}75%{transform:translate(${dx*0.4}vw,${-dy*0.8}vh)}100%{transform:translate(0,0)}}`;
+        const style = document.createElement('style');
+        style.textContent = keyframes;
+        document.head.appendChild(style);
+        frag.appendChild(dot);
       }
-
-      resize();
-      createMobileParticles();
-      let mResizeT;
-      window.addEventListener('resize', () => { clearTimeout(mResizeT); mResizeT = setTimeout(() => { resize(); createMobileParticles(); }, 200); });
-
-      // Pause animation during scroll to avoid jank
-      let scrolling = false;
-      let scrollTimer;
-      window.addEventListener('scroll', () => {
-        scrolling = true;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => { scrolling = false; requestAnimationFrame(drawMobile); }, 150);
-      }, { passive: true });
-
-      const heroObserver = new IntersectionObserver(([entry]) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible && !scrolling) requestAnimationFrame(drawMobile);
-      }, { threshold: 0.05 });
-      heroObserver.observe(canvas.parentElement);
-
-      function drawMobile() {
-        if (!isVisible || scrolling) return;
-        ctx.clearRect(0, 0, w, h);
-
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0) p.x = w;
-          if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h;
-          if (p.y > h) p.y = 0;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(218, 180, 110, ${p.alpha})`;
-          ctx.fill();
-        }
-
-        requestAnimationFrame(drawMobile);
-      }
-      requestAnimationFrame(drawMobile);
+      container.appendChild(frag);
       return; // skip desktop code entirely
     }
 
